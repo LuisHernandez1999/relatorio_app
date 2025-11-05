@@ -1,0 +1,20 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: root
+  password: VkFpsAnDpoincawmdQTBfbfVrrHFFZvF
+  host: ballast.proxy.rlwy.net
+  port: 39296
+  database: railway
+  ssl_mode: REQUIRED   # criptografa a conexão, mas não valida o certificado
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: railway_test
+
+production:
+  <<: *default
